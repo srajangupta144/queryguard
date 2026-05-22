@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: queryguard_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: queryguard
+      POSTGRES_PASSWORD: srajan
+      POSTGRES_DB: queryguard_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./data/seed.sql:/docker-entrypoint-initdb.d/seed.sql
+volumes:
+  postgres_data:
